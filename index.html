@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>TerraNomadHub | Advanced Off-Grid Infrastructure Calculators</title>
+    <meta name="description" content="TerraNomadHub provides professional calculation tools for off-grid living. Design your solar power, rainwater harvesting, food storage, and waste management systems.">
+    <meta name="keywords" content="off-grid calculator, solar power calculator, rainwater harvesting, food storage planning, composting toilet sizing, off grid internet, sustainable living infrastructure">
+    <meta name="author" content="TerraNomad">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://terranomadhub.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://terranomadhub.com/">
+    <meta property="og:title" content="TerraNomadHub | Master Your Off-Grid Infrastructure">
+    <meta property="og:description" content="Professional calculation tools to design, size, and optimize your off-grid systems: Solar, Water, Food, Thermal, Data, and Bio-waste.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+        }
+        body { font-family: 'DM Sans', sans-serif; background-color: var(--bg); color: var(--text-main); }
+        h1, h2, h3, .brand { font-family: 'Syne', sans-serif; }
+        
+        /* Module Cards */
+        .module-card {
+            background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+            padding: 24px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; height: 100%; position: relative;
+            overflow: hidden; text-decoration: none;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+        .icon-box {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; margin-bottom: 16px; color: white;
+        }
+        .card-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: #1e293b; }
+        .card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; flex-grow: 1; }
+        .card-action {
+            margin-top: 20px; font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px;
+        }
+        
+        /* Specific Brand Colors for Icons */
+        .bg-solar { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .text-solar { color: #d97706; }
+        .bg-rain { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+        .text-rain { color: #0284c7; }
+        .bg-food { background: linear-gradient(135deg, #10b981, #059669); }
+        .text-food { color: #059669; }
+        .bg-thermal { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .text-thermal { color: #dc2626; }
+        .bg-data { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .text-data { color: #6d28d9; }
+        .bg-bio { background: linear-gradient(135deg, #84cc16, #65a30d); }
+        .text-bio { color: #65a30d; }
+        .bg-offgrid { background: linear-gradient(135deg, #334155, #0f172a); }
+        .text-offgrid { color: #0f172a; }
+
+        .lang-btn {
+            background: white; border: 1px solid var(--border); border-radius: 6px;
+            padding: 4px 10px; font-size: 12px; color: var(--text-muted); cursor: pointer;
+            font-weight: 700; transition: all 0.2s;
+        }
+        .lang-btn.active { border-color: #0f172a; color: #0f172a; background: #f1f5f9; }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="brand text-2xl font-extrabold text-slate-800 tracking-tight">
+            TerraNomad<span class="text-slate-400">Hub</span>
+        </div>
+        <div class="flex gap-2">
+            <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+            <button class="lang-btn" onclick="setLang('sl')" id="btn-sl">SL</button>
+        </div>
+    </nav>
+
+    <header class="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight" id="t-hero-title">
+            Master Your Off-Grid Infrastructure
+        </h1>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto font-medium leading-relaxed" id="t-hero-desc">
+            A complete suite of professional engineering calculators to design, size, and optimize your resilient living systems. No guesswork, just data.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <a href="SolarPowerNomad.html" class="module-card">
+                <div class="icon-box bg-solar"><i class="fas fa-solar-panel"></i></div>
+                <h2 class="card-title">SolarPower<span class="text-slate-400 font-normal">Nomad</span></h2>
+                <p class="card-desc" id="t-desc-solar">Design your off-grid solar system. Calculate panel requirements, battery storage capacity, payback periods, and energy yields.</p>
+                <div class="card-action text-solar"><span id="t-btn-solar">Open Calculator</span> <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="RainCatchNomad_v1.0.html" class="module-card">
+                <div class="icon-box bg-rain"><i class="fas fa-cloud-showers-water"></i></div>
+                <h2 class="card-title">RainCatch<span class="text-slate-400 font-normal">Nomad</span></h2>
+                <p class="card-desc" id="t-desc-rain">Estimate rainwater collection potential, size your storage tanks, and plan for drought autonomy based on local climate.</p>
+                <div class="card-action text-rain"><span id="t-btn-rain">Open Calculator</span> <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="FoodStockNomad.html" class="module-card">
+                <div class="icon-box bg-food"><i class="fas fa-wheat-awn"></i></div>
+                <h2 class="card-title">FoodStock<span class="text-slate-400 font-normal">Nomad</span></h2>
+                <p class="card-desc" id="t-desc-food">Plan long-term food storage. Calculate nutritional needs, rotation schedules, and spatial volume requirements by dietary profile.</p>
+                <div class="card-action text-food"><span id="t-btn-food">Open Calculator</span> <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="ThermalCoreNomad.html" class="module-card">
+                <div class="icon-box bg-thermal"><i class="fas fa-fire-flame-simple"></i></div>
+                <h2 class="card-title">ThermalCore<span class="text-slate-400 font-normal">Nomad</span></h2>
+                <p class="card-desc" id="t-desc-thermal">Optimize heating and cooling. Calculate insulation limits, firewood cord requirements, and thermal mass efficiency.</p>
+                <div class="card-action text-thermal"><span id="t-btn-thermal">Coming Soon</span> <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="DataLinkNomad.html" class="module-card">
+                <div class="icon-box bg-data"><i class="fas fa-satellite-dish"></i></div>
+                <h2 class="card-title">DataLink<span class="text-slate-400 font-normal">Nomad</span></h2>
+                <p class="card-desc" id="t-desc-data">Configure off-grid connectivity. Plan satellite bandwidth, VHF/UHF radio ranges, and local resilient network infrastructure.</p>
+                <div class="card-action text-data"><span id="t-btn-data">Coming Soon</span> <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="BioCycleNomad.html" class="module-card">
+                <div class="icon-box bg-bio"><i class="fas fa-leaf"></i></div>
+                <h2 class="card-title">BioCycle<span class="text-slate-400 font-normal">Nomad</span></h2>
+                <p class="card-desc" id="t-desc-bio">Manage off-grid waste sustainably. Size composting toilets, greywater filtration systems, and biomass recycling loops.</p>
+                <div class="card-action text-bio"><span id="t-btn-bio">Coming Soon</span> <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <a href="OffGridNomad.html" class="module-card lg:col-span-3 border-slate-300 bg-slate-50">
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="icon-box bg-offgrid shrink-0"><i class="fas fa-globe"></i></div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h2 class="card-title">OffGrid<span class="text-slate-400 font-normal">Nomad</span></h2>
+                        <p class="card-desc max-w-3xl" id="t-desc-offgrid">The master infrastructure calculator. Assess overall critical systems, resource balancing, and total property resilience in one unified dashboard.</p>
+                    </div>
+                    <div class="card-action text-offgrid shrink-0"><span id="t-btn-offgrid">Coming Soon</span> <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div class="md:col-span-2">
+                <div class="brand text-xl font-extrabold text-slate-800 mb-4">TerraNomad<span class="text-slate-400">Hub</span></div>
+                <p class="text-sm text-slate-500 leading-relaxed max-w-sm" id="t-footer-desc">
+                    Empowering independent living through precise engineering. Our tools are designed for homesteaders, eco-builders, and resilience planners worldwide.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider" id="t-foot-legal">Legal & Privacy</h3>
+                <ul class="space-y-3 text-sm text-slate-500">
+                    <li><a href="#" class="hover:text-slate-800 transition-colors" id="t-link-terms">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-slate-800 transition-colors" id="t-link-privacy">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-slate-800 transition-colors" id="t-link-cookie">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wider" id="t-foot-contact">Connect</h3>
+                <ul class="space-y-3 text-sm text-slate-500">
+                    <li><a href="#" class="hover:text-slate-800 transition-colors">Contact Support</a></li>
+                    <li><a href="#" class="hover:text-slate-800 transition-colors">Documentation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 text-center border-t border-slate-100 pt-8">
+            <p class="text-xs text-slate-400 font-medium" id="t-disclaimer">
+                Disclaimer: The calculators provided on TerraNomadHub are for estimation and planning purposes only. Always consult with certified engineers before beginning physical construction or purchasing equipment.
+            </p>
+            <p class="text-xs text-slate-400 mt-4">&copy; 2026 TerraNomad. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TerraNomadHub",
+      "url": "https://terranomadhub.com/",
+      "description": "Professional calculation tools to design, size, and optimize your off-grid systems.",
+      "applicationCategory": "UtilityApplication",
+      "genre": "Engineering & Planning"
+    }
+    </script>
+
+    <script>
+        const i18n = {
+            en: {
+                "t-hero-title": "Master Your Off-Grid Infrastructure",
+                "t-hero-desc": "A complete suite of professional engineering calculators to design, size, and optimize your resilient living systems. No guesswork, just data.",
+                "t-desc-solar": "Design your off-grid solar system. Calculate panel requirements, battery storage capacity, payback periods, and energy yields.",
+                "t-desc-rain": "Estimate rainwater collection potential, size your storage tanks, and plan for drought autonomy based on local climate.",
+                "t-desc-food": "Plan long-term food storage. Calculate nutritional needs, rotation schedules, and spatial volume requirements by dietary profile.",
+                "t-desc-thermal": "Optimize heating and cooling. Calculate insulation limits, firewood cord requirements, and thermal mass efficiency.",
+                "t-desc-data": "Configure off-grid connectivity. Plan satellite bandwidth, VHF/UHF radio ranges, and local resilient network infrastructure.",
+                "t-desc-bio": "Manage off-grid waste sustainably. Size composting toilets, greywater filtration systems, and biomass recycling loops.",
+                "t-desc-offgrid": "The master infrastructure calculator. Assess overall critical systems, resource balancing, and total property resilience in one unified dashboard.",
+                "t-btn-solar": "Open Calculator", "t-btn-rain": "Open Calculator", "t-btn-food": "Open Calculator",
+                "t-btn-thermal": "Coming Soon", "t-btn-data": "Coming Soon", "t-btn-bio": "Coming Soon", "t-btn-offgrid": "Coming Soon",
+                "t-footer-desc": "Empowering independent living through precise engineering. Our tools are designed for homesteaders, eco-builders, and resilience planners worldwide.",
+                "t-foot-legal": "Legal & Privacy", "t-foot-contact": "Connect",
+                "t-link-terms": "Terms of Service", "t-link-privacy": "Privacy Policy", "t-link-cookie": "Cookie Policy",
+                "t-disclaimer": "Disclaimer: The calculators provided on TerraNomadHub are for estimation and planning purposes only. Always consult with certified engineers before beginning physical construction."
+            },
+            sl: {
+                "t-hero-title": "Obvladajte svojo off-grid infrastrukturo",
+                "t-hero-desc": "Celovit nabor profesionalnih inženirskih kalkulatorjev za načrtovanje, dimenzioniranje in optimizacijo odpornih bivalnih sistemov. Brez ugibanja, samo podatki.",
+                "t-desc-solar": "Načrtujte svoj off-grid solarni sistem. Izračunajte potrebe po panelih, kapaciteto baterij in donos energije.",
+                "t-desc-rain": "Ocenite potencial zbiranja deževnice, določite velikost rezervoarjev in načrtujte avtonomijo glede na lokalno klimo.",
+                "t-desc-food": "Načrtujte dolgoročno zalogo hrane. Izračunajte prehranske potrebe in prostorske zahteve glede na izbran profil.",
+                "t-desc-thermal": "Optimizirajte ogrevanje in hlajenje. Izračunajte potrebe po izolaciji, drveh in učinkovitost toplotne mase.",
+                "t-desc-data": "Konfigurirajte off-grid povezljivost. Načrtujte satelitsko pasovno širino, radijski doseg in lokalno omrežje.",
+                "t-desc-bio": "Trajnostno upravljajte z odpadki. Dimenzionirajte kompostna stranišča, sisteme za sivo vodo in biomaso.",
+                "t-desc-offgrid": "Glavni infrastrukturni kalkulator. Ocenite kritične sisteme, uravnoteženje virov in odpornost celotnega posestva na enem mestu.",
+                "t-btn-solar": "Odpri kalkulator", "t-btn-rain": "Odpri kalkulator", "t-btn-food": "Odpri kalkulator",
+                "t-btn-thermal": "V prihodu", "t-btn-data": "V prihodu", "t-btn-bio": "V prihodu", "t-btn-offgrid": "V prihodu",
+                "t-footer-desc": "Omogočamo neodvisno življenje s pomočjo natančnega inženiringa. Orodja za načrtovalce in graditelje po vsem svetu.",
+                "t-foot-legal": "Pravno & Zasebnost", "t-foot-contact": "Povezave",
+                "t-link-terms": "Pogoji poslovanja", "t-link-privacy": "Politika zasebnosti", "t-link-cookie": "Politika piškotkov",
+                "t-disclaimer": "Opozorilo: Kalkulatorji so namenjeni izključno oceni in načrtovanju. Pred gradnjo ali nakupom se vedno posvetujte s pooblaščenimi inženirji."
+            }
+        };
+
+        function setLang(lang) {
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById('btn-sl').classList.remove('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+            document.documentElement.lang = lang;
+
+            for (const key in i18n[lang]) {
+                const el = document.getElementById(key);
+                if (el) el.innerText = i18n[lang][key];
+            }
+        }
+    </script>
+</body>
+</html>
