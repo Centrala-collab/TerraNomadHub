@@ -1,0 +1,138 @@
+backend:
+
+  name: turbo-github
+  
+  turbo_site_id: c3e5d970-98a1-4bb7-8d58-f64a7d418128
+  
+  branch: main
+  
+
+
+media_folder: "images/articles"
+
+public_folder: "/images/articles"
+
+
+
+collections:
+
+  - name: articles
+  
+    label: Articles
+    
+    files:
+    
+      - file: content/articles.json
+      
+        label: Article list
+        
+        name: article_list
+        
+        fields:
+        
+          - label: Articles
+          
+            name: articles
+            
+            widget: list
+            
+            summary: "{{fields.title}}"
+            
+            fields:
+            
+              - label: Title
+              
+                name: title
+                
+                widget: string
+                
+              - label: Date
+              
+                name: date
+                
+                widget: datetime
+                
+                format: "YYYY-MM-DD"
+                
+                date_format: "DD.MM.YYYY"
+                
+                time_format: false
+                
+              - label: Category
+              
+                name: category
+                
+                widget: string
+                
+                required: false
+                
+              - label: Excerpt
+              
+                name: excerpt
+                
+                widget: text
+                
+                required: false
+                
+              - label: Image URL
+              
+                name: image
+                
+                widget: string
+                
+                required: false
+                
+              - label: Article URL
+              
+                name: url
+                
+                widget: string
+                
+              - label: Content
+              
+                name: content
+                
+                widget: markdown
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
